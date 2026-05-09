@@ -1,0 +1,47 @@
+If:
+  PathMatch: .*\.[ch]
+CompileFlags:
+  Remove:
+    - -mabi=*
+    - -fno-allow-store-data-races
+    - -fconserve-stack
+    - -fsanitize=bounds-strict
+    - -fsanitize=shadow-call-stack
+    - -fsanitize=shift
+    - -fsanitize=bool
+    - -fsanitize=enum
+    - -fno-stack-clash-protection
+    - -fzero-call-used-regs=*
+    - -fpatchable-function-entry=*
+    - -ftrivial-auto-var-init=*
+    - -fstrict-flex-arrays=*
+    - -fno-builtin-wcslen
+    - -mstack-protector-guard=*
+    - -mstack-protector-guard-reg=*
+    - -mstack-protector-guard-offset=*
+    - -mbranch-protection=*
+    - -mgeneral-regs-only
+    - -ffixed-x18
+    - -Wa,*
+    - -Wno-dangling-pointer
+    - -Wno-alloc-size-larger-than
+    - -Wno-restrict
+    - -Wno-packed-not-aligned
+    - -Wno-format-overflow
+    - -Wno-format-truncation
+    - -Wno-stringop-truncation
+    - -Wno-stringop-overflow
+    - -Wno-maybe-uninitialized
+    - -Wno-array-bounds
+    - -Wcast-function-type
+    - -Wenum-conversion
+    - -Wimplicit-fallthrough=*
+    - -Wframe-larger-than=*
+    - --param=*
+  Add:
+    - -Wno-unknown-warning-option
+    - -Wno-unused-command-line-argument
+
+Diagnostics:
+  UnusedIncludes: None
+  MissingIncludes: None
